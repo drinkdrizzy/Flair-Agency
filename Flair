@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Flair Agency — Miami's Premier Talent Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --warm-white: #FDFBF8;
+    --charcoal: #181818;
+    --mid: #4A4A4A;
+    --light: #9A9A9A;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --dark-green: #1E2E2A;
+    --deep: #111816;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--charcoal); overflow-x:hidden; cursor:none; }
+
+  .cursor { width:7px; height:7px; background:var(--gold); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+  .cursor-ring { width:34px; height:34px; border:1px solid var(--gold); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:transform 0.35s ease; opacity:0.55; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-between; align-items:center; padding:30px 64px; transition:background 0.5s, padding 0.4s, border-color 0.5s; border-bottom:1px solid transparent; }
+  nav.scrolled { background:rgba(247,244,239,0.96); backdrop-filter:blur(14px); padding:18px 64px; border-bottom-color:var(--gold-light); }
+  .logo { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none; color:#fff; transition:color 0.4s; }
+  nav.scrolled .logo { color:var(--charcoal); }
+  .nav-links { display:flex; gap:44px; list-style:none; }
+  .nav-links a { font-size:9.5px; letter-spacing:0.24em; text-transform:uppercase; text-decoration:none; color:rgba(255,255,255,0.75); transition:color 0.3s; font-weight:500; }
+  nav.scrolled .nav-links a { color:var(--mid); }
+  .nav-links a:hover { color:var(--gold); }
+
+  /* HERO */
+  #home { min-height:100vh; background:var(--dark-green); position:relative; display:flex; align-items:flex-end; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background:linear-gradient(135deg,#0e1c19 0%,#1E2E2A 45%,#151f1d 100%); }
+  .hero-c1,.hero-c2 { position:absolute; border-radius:50%; border:1px solid rgba(201,169,110,0.10); pointer-events:none; }
+  .hero-c1 { width:900px; height:900px; top:-250px; right:-200px; }
+  .hero-c2 { width:560px; height:560px; top:80px; right:80px; border-color:rgba(201,169,110,0.06); }
+  .hero-vline { position:absolute; top:0; left:220px; width:1px; height:100%; background:linear-gradient(to bottom,transparent,rgba(201,169,110,0.22) 30%,rgba(201,169,110,0.22) 70%,transparent); pointer-events:none; }
+
+  .hero-content { position:relative; z-index:2; padding:0 64px 100px; max-width:900px; }
+  .hero-label { font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); font-weight:500; display:flex; align-items:center; gap:16px; margin-bottom:36px; opacity:0; animation:fadeUp 0.8s ease 0.3s forwards; }
+  .hero-label::before { content:''; width:40px; height:1px; background:var(--gold); }
+  .hero-h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(64px,8vw,112px); font-weight:300; line-height:0.92; color:#fff; margin-bottom:36px; letter-spacing:-0.01em; opacity:0; animation:fadeUp 0.9s ease 0.5s forwards; }
+  .hero-h1 em { font-style:italic; color:var(--gold); }
+  .hero-sub { font-size:12px; letter-spacing:0.05em; color:rgba(255,255,255,0.5); line-height:2; max-width:460px; font-weight:300; margin-bottom:56px; opacity:0; animation:fadeUp 0.9s ease 0.7s forwards; }
+  .hero-ctas { display:flex; gap:20px; flex-wrap:wrap; opacity:0; animation:fadeUp 0.9s ease 0.9s forwards; }
+
+  .btn-primary { display:inline-flex; align-items:center; gap:12px; background:var(--gold); color:var(--deep); font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; padding:18px 36px; text-decoration:none; transition:background 0.3s,transform 0.3s; cursor:none; }
+  .btn-primary:hover { background:#dbb97e; transform:translateY(-2px); }
+  .btn-outline { display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.8); font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; font-weight:500; padding:18px 36px; text-decoration:none; transition:border-color 0.3s,color 0.3s; cursor:none; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+  .scroll-ind { position:absolute; bottom:40px; right:64px; z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; animation:fadeIn 1s ease 1.2s forwards; }
+  .scroll-ind span { font-size:8px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(255,255,255,0.3); writing-mode:vertical-lr; }
+  .scroll-line { width:1px; height:60px; background:linear-gradient(to bottom,rgba(201,169,110,0.6),transparent); animation:scrollPulse 2s ease infinite; }
+
+  /* MISSION */
+  .mission-strip { background:var(--charcoal); padding:60px 64px; display:flex; align-items:center; gap:60px; }
+  .ms-label { font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); white-space:nowrap; flex-shrink:0; font-weight:500; }
+  .ms-line { width:1px; height:50px; background:rgba(201,169,110,0.3); flex-shrink:0; }
+  .ms-text { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; font-style:italic; color:rgba(255,255,255,0.85); line-height:1.5; }
+
+  /* SERVICES */
+  #services { padding:120px 64px; background:var(--cream); }
+  .section-header { display:flex; align-items:flex-start; gap:24px; margin-bottom:80px; }
+  .section-eyebrow { font-size:9px; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); font-weight:500; display:flex; align-items:center; gap:14px; padding-top:8px; white-space:nowrap; }
+  .section-eyebrow::before { content:''; width:32px; height:1px; background:var(--gold); }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(42px,5vw,68px); font-weight:300; line-height:1.0; color:var(--charcoal); }
+  .section-title em { font-style:italic; color:var(--gold); }
+
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--gold-light); border:1px solid var(--gold-light); }
+  .service-card { background:var(--warm-white); padding:52px 44px; transition:background 0.35s; position:relative; overflow:hidden; }
+  .service-card::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+  .service-card:hover { background:#fff; }
+  .service-card:hover::after { transform:scaleX(1); }
+  .service-num { font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--gold); font-weight:400; letter-spacing:0.1em; margin-bottom:28px; display:block; }
+  .service-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; line-height:1.15; color:var(--charcoal); margin-bottom:18px; }
+  .service-desc { font-size:11px; line-height:1.9; color:var(--mid); font-weight:300; }
+
+  /* TALENT */
+  .talent-section { padding:120px 64px; background:var(--dark-green); position:relative; overflow:hidden; }
+  .talent-section::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; border:1px solid rgba(201,169,110,0.08); top:-150px; right:-150px; pointer-events:none; }
+  .talent-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(201,169,110,0.15); margin-top:80px; border:1px solid rgba(201,169,110,0.15); }
+  .talent-item { background:rgba(255,255,255,0.03); padding:50px 48px; transition:background 0.3s; display:flex; gap:28px; align-items:flex-start; }
+  .talent-item:hover { background:rgba(255,255,255,0.06); }
+  .talent-bullet { width:2px; flex-shrink:0; margin-top:6px; height:48px; background:var(--gold); opacity:0.6; }
+  .talent-item-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:#fff; margin-bottom:12px; }
+  .talent-item-desc { font-size:11px; line-height:1.9; color:rgba(255,255,255,0.45); font-weight:300; }
+
+  /* WHY */
+  .why-section { padding:120px 64px; background:var(--warm-white); display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; }
+  .why-body { font-size:12px; line-height:2; color:var(--mid); font-weight:300; margin-top:28px; margin-bottom:44px; }
+  .diff-list { list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .diff-list li { display:flex; align-items:flex-start; gap:16px; font-size:11px; color:var(--mid); line-height:1.6; font-weight:400; }
+  .diff-list li::before { content:''; width:20px; height:1px; background:var(--gold); flex-shrink:0; margin-top:9px; }
+  .diff-list li strong { color:var(--charcoal); font-weight:600; }
+  .why-stats { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--gold-light); border:1px solid var(--gold-light); }
+  .stat-box { background:var(--cream); padding:52px 40px; display:flex; flex-direction:column; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:300; line-height:1; color:var(--charcoal); margin-bottom:10px; }
+  .stat-num span { color:var(--gold); }
+  .stat-label { font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--light); font-weight:500; }
+  .stat-sub { font-size:11px; color:var(--mid); margin-top:8px; line-height:1.6; font-weight:300; }
+
+  /* CONTACT */
+  #contact { padding:120px 64px; background:var(--charcoal); display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:start; }
+  .contact-body { font-size:12px; line-height:2; color:rgba(255,255,255,0.45); font-weight:300; margin-top:32px; margin-bottom:52px; }
+  .contact-details { display:flex; flex-direction:column; gap:24px; }
+  .contact-detail-item { display:flex; flex-direction:column; gap:6px; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .contact-detail-label { font-size:8.5px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+  .contact-detail-val { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; color:rgba(255,255,255,0.8); }
+
+  .contact-form { display:flex; flex-direction:column; gap:20px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-group label { font-size:8.5px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.4); font-weight:500; }
+  .form-group input, .form-group select, .form-group textarea { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:16px 20px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:300; outline:none; transition:border-color 0.3s; cursor:none; width:100%; }
+  .form-group select option { background:var(--charcoal); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.2); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); }
+  .form-group textarea { resize:vertical; min-height:130px; }
+  .form-note { font-size:10px; color:rgba(255,255,255,0.25); line-height:1.7; font-weight:300; }
+  .btn-submit { background:var(--gold); color:var(--deep); border:none; padding:20px 48px; font-family:'Montserrat',sans-serif; font-size:9.5px; letter-spacing:0.24em; text-transform:uppercase; font-weight:600; cursor:none; transition:background 0.3s,transform 0.3s; align-self:flex-start; margin-top:8px; }
+  .btn-submit:hover { background:#dbb97e; transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { background:var(--deep); padding:48px 64px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(201,169,110,0.15); }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:300; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+  .footer-tag { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.2); }
+  .footer-copy { font-size:9px; color:rgba(255,255,255,0.2); font-weight:300; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes scrollPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.8s ease,transform 0.8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .rd1{transition-delay:0.1s} .rd2{transition-delay:0.2s} .rd3{transition-delay:0.3s} .rd4{transition-delay:0.4s}
+
+  @media(max-width:900px){
+    nav{padding:24px 28px} nav.scrolled{padding:16px 28px}
+    .hero-content{padding:0 28px 80px}
+    #services,.talent-section,.why-section,#contact{padding:80px 28px}
+    .mission-strip{padding:44px 28px;flex-direction:column;gap:24px}
+    .services-grid{grid-template-columns:1fr}
+    .talent-grid{grid-template-columns:1fr}
+    .why-section{grid-template-columns:1fr;gap:60px}
+    #contact{grid-template-columns:1fr;gap:60px}
+    .form-row{grid-template-columns:1fr}
+    footer{flex-direction:column;gap:16px;text-align:center;padding:36px 28px}
+    .hero-vline{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo">The Flair Agency</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-c1"></div><div class="hero-c2"></div>
+  <div class="hero-vline"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Miami's Premier Talent Agency &mdash; Est. 2026</div>
+    <h1 class="hero-h1">Elevate<br>Your <em>Flair.</em></h1>
+    <p class="hero-sub">We discover, develop, and represent exceptional models, influencers, actors, and content creators — connecting South Florida's finest talent with world-class opportunities.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Submit Your Application</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MISSION STRIP -->
+<div class="mission-strip">
+  <span class="ms-label">Our Mission</span>
+  <div class="ms-line"></div>
+  <p class="ms-text">"To discover, develop, and elevate exceptional talent while delivering unparalleled service to clients seeking the best creative professionals in Miami and beyond."</p>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What We Offer</span>
+    <h2 class="section-title">Full-Service<br><em>Representation</em></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <h3 class="service-name">Talent Representation</h3>
+      <p class="service-desc">Dedicated representation for models, influencers, actors, and content creators. We advocate for your career with personalized, boutique-level attention and deep expertise in the Miami market and Latin American media landscape.</p>
+    </div>
+    <div class="service-card reveal rd1">
+      <span class="service-num">02</span>
+      <h3 class="service-name">Booking Services</h3>
+      <p class="service-desc">We actively source and secure premium opportunities — campaigns, events, productions, and brand collaborations — across fashion, beauty, advertising, and entertainment. Your next big booking starts here.</p>
+    </div>
+    <div class="service-card reveal rd2">
+      <span class="service-num">03</span>
+      <h3 class="service-name">Contract Negotiation</h3>
+      <p class="service-desc">Expert negotiation and thorough review of all client agreements. We ensure your terms are favorable, your rights are protected, and your compensation reflects your true worth — every time.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <h3 class="service-name">Content Strategy</h3>
+      <p class="service-desc">Development and execution of personal branding and content plans tailored to each talent. We leverage a digital-first approach to build authentic, high-impact presence across all platforms.</p>
+    </div>
+    <div class="service-card reveal rd1">
+      <span class="service-num">05</span>
+      <h3 class="service-name">Career Development</h3>
+      <p class="service-desc">Long-term planning, skill development, and strategic market positioning. We build careers, not just bookings — guiding talent from first discovery through sustained, long-term success.</p>
+    </div>
+    <div class="service-card reveal rd2">
+      <span class="service-num">06</span>
+      <h3 class="service-name">Brand Partnerships</h3>
+      <p class="service-desc">Connecting talent with aligned brands for authentic, lucrative collaborations. We curate partnerships that make sense for your image while maximizing your earning potential and audience trust.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE REPRESENT -->
+<section class="talent-section">
+  <div class="section-header reveal">
+    <span class="section-eyebrow" style="color:var(--gold)">Talent Categories</span>
+    <h2 class="section-title" style="color:#fff">Who We <em>Represent</em></h2>
+  </div>
+
+  <div class="talent-grid">
+    <div class="talent-item reveal">
+      <div class="talent-bullet"></div>
+      <div>
+        <h3 class="talent-item-title">Models</h3>
+        <p class="talent-item-desc">Fashion, commercial, and fitness models at every stage of their career. We serve Miami's vibrant fashion and beauty scene with access to top brands, agencies, and production clients nationwide.</p>
+      </div>
+    </div>
+    <div class="talent-item reveal rd1">
+      <div class="talent-bullet"></div>
+      <div>
+        <h3 class="talent-item-title">Influencers &amp; Creators</h3>
+        <p class="talent-item-desc">Social media influencers and content creators across all platforms. We combine brand strategy with expert booking to turn your following into a thriving, sustainable career.</p>
+      </div>
+    </div>
+    <div class="talent-item reveal">
+      <div class="talent-bullet"></div>
+      <div>
+        <h3 class="talent-item-title">Actors</h3>
+        <p class="talent-item-desc">Film, television, theater, and commercial actors. Miami's growing production industry creates real opportunity — and we have the relationships to put you in the room.</p>
+      </div>
+    </div>
+    <div class="talent-item reveal rd1">
+      <div class="talent-bullet"></div>
+      <div>
+        <h3 class="talent-item-title">Entertainment Talent</h3>
+        <p class="talent-item-desc">Hosts, personalities, and entertainment professionals seeking brand deals, public appearances, and media opportunities across South Florida and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY FLAIR -->
+<section class="why-section">
+  <div>
+    <div class="section-header reveal" style="flex-direction:column;gap:16px;margin-bottom:0">
+      <span class="section-eyebrow">Why Choose Us</span>
+      <h2 class="section-title">The Flair<br><em>Difference</em></h2>
+    </div>
+    <p class="why-body reveal">We are a boutique agency — every talent on our roster receives dedicated attention, not just a spot in a database. We combine deep local expertise in the Miami market with a digital-first strategy built for today's industry, and a commitment to transparent, ethical representation.</p>
+    <ul class="diff-list reveal">
+      <li><div><strong>Local Expertise</strong> — Deep knowledge of the Miami market and extensive Latin American media connections.</div></li>
+      <li><div><strong>Personalized Service</strong> — Boutique approach with a dedicated team committed to each talent's growth.</div></li>
+      <li><div><strong>Digital-First Strategy</strong> — Specialized in social media, content creation, and digital brand building.</div></li>
+      <li><div><strong>Full-Service Support</strong> — Comprehensive career management from first booking to long-term strategy.</div></li>
+      <li><div><strong>Transparent Representation</strong> — Ethical, clear agreements and honest communication at every step.</div></li>
+    </ul>
+  </div>
+
+  <div class="why-stats reveal">
+    <div class="stat-box">
+      <span class="stat-num">30<span>+</span></span>
+      <span class="stat-label">Year 1 Talent Goal</span>
+      <p class="stat-sub">Quality talent across modeling, acting, and digital categories.</p>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">50<span>+</span></span>
+      <span class="stat-label">Active Client Goal</span>
+      <p class="stat-sub">Brands, agencies, and production companies in our network.</p>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" style="font-size:40px;">15–20<span style="font-size:26px;">%</span></span>
+      <span class="stat-label">Commission Rate</span>
+      <p class="stat-sub">Transparent, competitive commission on all bookings secured.</p>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" style="font-size:38px;">Miami<span style="font-size:22px;">, FL</span></span>
+      <span class="stat-label">Home Base</span>
+      <p class="stat-sub">Rooted in South Florida with worldwide reach.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-header reveal" style="flex-direction:column;gap:16px;margin-bottom:0">
+      <span class="section-eyebrow">Get In Touch</span>
+      <h2 class="section-title" style="color:#fff">Let's Start<br>Your <em>Journey</em></h2>
+    </div>
+    <p class="contact-body reveal">Whether you're talent looking for representation or a brand seeking the perfect partner, we'd love to hear from you. The Flair Agency is currently accepting applications and client inquiries for our 2026 launch.</p>
+
+    <div class="contact-details">
+      <div class="contact-detail-item reveal">
+        <span class="contact-detail-label">Location</span>
+        <span class="contact-detail-val">Miami, Florida</span>
+      </div>
+      <div class="contact-detail-item reveal">
+        <span class="contact-detail-label">Market</span>
+        <span class="contact-detail-val">South Florida &amp; Nationwide</span>
+      </div>
+      <div class="contact-detail-item reveal">
+        <span class="contact-detail-label">Commission</span>
+        <span class="contact-detail-val">15–20% on Bookings</span>
+      </div>
+      <div class="contact-detail-item reveal" style="border-bottom:none">
+        <span class="contact-detail-label">Now Accepting</span>
+        <span class="contact-detail-val">Models · Influencers · Actors · Creators</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group reveal">
+          <label>First Name</label>
+          <input type="text" placeholder="First name" required>
+        </div>
+        <div class="form-group reveal rd1">
+          <label>Last Name</label>
+          <input type="text" placeholder="Last name" required>
+        </div>
+      </div>
+      <div class="form-group reveal">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group reveal">
+        <label>I Am A</label>
+        <select>
+          <option value="">Select one...</option>
+          <option>Model — Fashion / Commercial / Fitness</option>
+          <option>Influencer / Content Creator</option>
+          <option>Actor</option>
+          <option>Entertainment Personality / Host</option>
+          <option>Brand or Client seeking talent</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group reveal">
+        <label>Social Media or Portfolio Link</label>
+        <input type="url" placeholder="https://instagram.com/yourhandle">
+      </div>
+      <div class="form-group reveal">
+        <label>Message</label>
+        <textarea placeholder="Tell us about yourself and what you're looking for..."></textarea>
+      </div>
+      <p class="form-note reveal">By submitting this form you agree to be contacted by The Flair Agency regarding representation opportunities. All submissions are reviewed confidentially.</p>
+      <button type="submit" class="btn-submit reveal">Send Application</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The Flair Agency</div>
+  <div class="footer-tag">Miami's Premier Talent &amp; Modeling Agency</div>
+  <div class="footer-copy">&copy; 2026 The Flair Agency. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.transform=`translate(${mx-3.5}px,${my-3.5}px)`; });
+  (function animRing(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.transform=`translate(${rx-17}px,${ry-17}px)`;
+    requestAnimationFrame(animRing);
+  })();
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.12});
+  reveals.forEach(el => obs.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Application Sent ✓';
+    btn.style.background = '#3a6b4a';
+    btn.style.color = '#fff';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
